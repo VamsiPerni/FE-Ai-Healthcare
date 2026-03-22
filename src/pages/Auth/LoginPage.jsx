@@ -50,6 +50,15 @@ const LoginPage = () => {
                         required
                     />
 
+                    <div className="text-right -mt-1">
+                        <Link
+                            to="/forgot-password"
+                            className="text-sm text-[#065A82] font-medium hover:underline"
+                        >
+                            Forgot password?
+                        </Link>
+                    </div>
+
                     <Button type="submit" className="w-full" loading={loading}>
                         Sign In
                     </Button>
