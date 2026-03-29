@@ -20,6 +20,7 @@ import {
     Calendar,
     Clock,
     Stethoscope,
+    AlertTriangle,
 } from "lucide-react";
 
 const PatientDashboardPage = () => {
@@ -56,7 +57,7 @@ const PatientDashboardPage = () => {
     return (
         <div className="max-w-6xl mx-auto px-4 py-6 space-y-8">
             {/* Welcome */}
-            <div className="bg-gradient-to-r from-[#065A82] to-[#1C7293] rounded-2xl p-6 text-white">
+            <div className="bg-linear-to-r from-[#065A82] to-[#1C7293] rounded-2xl p-6 text-white">
                 <h1 className="text-2xl font-bold mb-1">Welcome back! 👋</h1>
                 <p className="text-white/80 text-sm">
                     Manage your health journey with AyurAyush
@@ -109,7 +110,7 @@ const PatientDashboardPage = () => {
                         <UserPlus size={22} className="text-purple-600" />
                     </div>
                     <span className="text-sm font-medium text-gray-700">
-                        Become a Doctor
+                        Profile / Roles
                     </span>
                 </button>
             </div>
@@ -138,13 +139,10 @@ const PatientDashboardPage = () => {
                         color: "#02C39A",
                     },
                     {
-                        label: "Consultations",
-                        value:
-                            stats.totalConsultations ??
-                            stats.consultations ??
-                            0,
-                        icon: Stethoscope,
-                        color: "#7C3AED",
+                        label: "Pending Approval",
+                        value: stats.pendingAppointments ?? stats.pending ?? 0,
+                        icon: AlertTriangle,
+                        color: "#DC2626",
                     },
                 ].map((s) => (
                     <Card key={s.label}>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { AppointmentCard } from "../../components/patient/AppointmentCard";
 import { LoadingSkeleton } from "../../components/ui/LoadingSkeleton";
@@ -34,6 +34,7 @@ const MyAppointmentsPage = () => {
     const [loading, setLoading] = useState(true);
     const [cancellingId, setCancellingId] = useState(null);
     const [statusFilter, setStatusFilter] = useState("");
+    const seenNotificationIds = useRef(new Set());
 
     const loadAppointments = async (status = "") => {
         try {
@@ -50,6 +51,36 @@ const MyAppointmentsPage = () => {
     useEffect(() => {
         loadAppointments(statusFilter);
     }, [statusFilter]);
+
+    useEffect(() => {
+        const poll = async () => {
+            try {
+                const result = await patientService.getNotifications();
+                const notifications = result.data?.notifications || [];
+
+                for (const n of notifications) {
+                    if (
+                        n.type === "turn_called" &&
+                        !n.isRead &&
+                        !seenNotificationIds.current.has(n._id)
+                    ) {
+                        seenNotificationIds.current.add(n._id);
+                        showSuccessToast(
+                            n.message ||
+                                "You are being called for consultation now.",
+                        );
+                        patientService.markNotificationRead(n._id);
+                    }
+                }
+            } catch {
+                // Ignore polling errors
+            }
+        };
+
+        poll();
+        const intervalId = setInterval(poll, 15000);
+        return () => clearInterval(intervalId);
+    }, []);
 
     const handleCancel = async (id) => {
         try {

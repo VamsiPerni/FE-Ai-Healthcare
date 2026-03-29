@@ -53,7 +53,7 @@ const TodaySchedule = ({ appointments = [], onSelect, loading }) => {
                                         : "bg-gray-50 border-gray-200 hover:bg-gray-100"
                                 }`}
                             >
-                                <div className="flex-shrink-0">
+                                <div className="shrink-0">
                                     {apt.patient?.profilePhoto ? (
                                         <img
                                             src={apt.patient.profilePhoto}
@@ -91,11 +91,15 @@ const TodaySchedule = ({ appointments = [], onSelect, loading }) => {
                                         )}
                                     </div>
                                 </div>
+                                <Badge
+                                    variant={apt.status || "confirmed"}
+                                    className="hidden sm:inline-flex"
+                                />
                                 {(apt.isEmergency ||
                                     apt.urgencyLevel === "emergency") && (
                                     <AlertTriangle
                                         size={16}
-                                        className="text-red-500 flex-shrink-0"
+                                        className="text-red-500 shrink-0"
                                     />
                                 )}
                             </div>

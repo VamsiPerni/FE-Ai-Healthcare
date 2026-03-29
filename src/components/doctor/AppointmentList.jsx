@@ -30,7 +30,7 @@ const AppointmentList = ({
                             onClick={() => onSelect?.(id)}
                             className="flex items-center gap-4"
                         >
-                            <div className="flex-shrink-0">
+                            <div className="shrink-0">
                                 {apt.patient?.profilePhoto ? (
                                     <img
                                         src={apt.patient.profilePhoto}
@@ -55,7 +55,7 @@ const AppointmentList = ({
                                     {apt.isEmergency && (
                                         <AlertTriangle
                                             size={14}
-                                            className="text-red-500 flex-shrink-0"
+                                            className="text-red-500 shrink-0"
                                         />
                                     )}
                                 </div>
@@ -82,18 +82,11 @@ const AppointmentList = ({
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-2 flex-shrink-0">
-                                <Badge
-                                    variant={
-                                        apt.urgencyLevel === "emergency"
-                                            ? "emergency"
-                                            : apt.status
-                                    }
-                                >
-                                    {apt.urgencyLevel === "emergency"
-                                        ? "Emergency"
-                                        : undefined}
-                                </Badge>
+                            <div className="flex items-center gap-2 shrink-0">
+                                <Badge variant={apt.status || "info"} />
+                                {apt.urgencyLevel === "emergency" && (
+                                    <Badge variant="emergency">Emergency</Badge>
+                                )}
                                 <ChevronRight
                                     size={16}
                                     className="text-gray-400"

@@ -14,6 +14,9 @@ const AppointmentCard = ({ appointment, onView, onCancel, loading }) => {
         doctor,
         symptoms,
         aiSummary,
+        tokenNumber,
+        peopleAhead,
+        queueStatus,
     } = appointment;
 
     const id = appointmentId || _id;
@@ -62,6 +65,25 @@ const AppointmentCard = ({ appointment, onView, onCancel, loading }) => {
                     {timeSlot}
                 </span>
             </div>
+
+            {(tokenNumber || typeof peopleAhead === "number") && (
+                <div className="text-xs text-gray-600 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+                    Token:{" "}
+                    <span className="font-semibold">{tokenNumber || "-"}</span>
+                    {typeof peopleAhead === "number" && (
+                        <span className="ml-2">
+                            • People before you:{" "}
+                            <span className="font-semibold">{peopleAhead}</span>
+                        </span>
+                    )}
+                    {queueStatus && (
+                        <span className="ml-2">
+                            • Queue:{" "}
+                            <span className="font-semibold">{queueStatus}</span>
+                        </span>
+                    )}
+                </div>
+            )}
 
             {(symptoms?.length > 0 || aiSummary?.symptoms?.length > 0) && (
                 <div className="flex flex-wrap gap-1.5">

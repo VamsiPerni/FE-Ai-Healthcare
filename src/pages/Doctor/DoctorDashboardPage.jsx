@@ -52,7 +52,7 @@ const DoctorDashboardPage = () => {
     return (
         <div className="max-w-6xl mx-auto px-4 py-6 space-y-8">
             {/* Welcome */}
-            <div className="bg-gradient-to-r from-[#065A82] to-[#1C7293] rounded-2xl p-6 text-white">
+            <div className="bg-linear-to-r from-[#065A82] to-[#1C7293] rounded-2xl p-6 text-white">
                 <h1 className="text-2xl font-bold mb-1">Doctor Dashboard 🩺</h1>
                 <p className="text-white/80 text-sm">
                     Manage your appointments and patients
@@ -60,7 +60,7 @@ const DoctorDashboardPage = () => {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                 {[
                     {
                         label: "Today's Appointments",
@@ -88,7 +88,7 @@ const DoctorDashboardPage = () => {
                     },
                 ].map((s) => (
                     <Card key={s.label}>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 min-h-18">
                             <div
                                 className="w-10 h-10 rounded-lg flex items-center justify-center"
                                 style={{ backgroundColor: `${s.color}15` }}
@@ -96,7 +96,7 @@ const DoctorDashboardPage = () => {
                                 <s.icon size={18} style={{ color: s.color }} />
                             </div>
                             <div>
-                                <p className="text-2xl font-bold text-gray-900">
+                                <p className="text-2xl font-bold text-gray-900 leading-none">
                                     {s.value}
                                 </p>
                                 <p className="text-xs text-gray-500">

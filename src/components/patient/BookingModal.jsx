@@ -20,12 +20,19 @@ const BookingModal = ({
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedSlot, setSelectedSlot] = useState("");
     const [availableSlots, setAvailableSlots] = useState([]);
+    const [slotsByDate, setSlotsByDate] = useState({});
     const [loading, setLoading] = useState(false);
     const [slotsLoading, setSlotsLoading] = useState(false);
     const [booking, setBooking] = useState(false);
 
     useEffect(() => {
-        if (isOpen && step === 1) {
+        if (isOpen) {
+            setStep(1);
+            setSelectedDoctor(null);
+            setSelectedDate("");
+            setSelectedSlot("");
+            setAvailableSlots([]);
+            setSlotsByDate({});
             loadDoctors();
         }
     }, [isOpen]);
@@ -56,15 +63,32 @@ const BookingModal = ({
         }
     };
 
-    const loadSlots = async (doctorId, date) => {
+    const loadTwoDaySlots = async (doctorId) => {
         try {
             setSlotsLoading(true);
-            const result = await patientService.getAvailableSlots(
-                doctorId,
-                date,
+            const result = await patientService.getTwoDaySlots(doctorId);
+            const map = result.data?.slotsByDate || {};
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const filteredMap = Object.fromEntries(
+                Object.entries(map).filter(([dateKey]) => {
+                    const d = new Date(`${dateKey}T00:00:00`);
+                    return d >= today;
+                }),
             );
-            setAvailableSlots(result.data?.availableSlots || []);
+            setSlotsByDate(filteredMap);
+
+            const preferredDate =
+                Object.keys(filteredMap).find(
+                    (d) => (filteredMap[d] || []).length > 0,
+                ) ||
+                Object.keys(filteredMap)[0] ||
+                "";
+
+            setSelectedDate(preferredDate);
+            setAvailableSlots(filteredMap[preferredDate] || []);
         } catch {
+            setSlotsByDate({});
             setAvailableSlots([]);
         } finally {
             setSlotsLoading(false);
@@ -74,10 +98,7 @@ const BookingModal = ({
     const handleDateChange = (date) => {
         setSelectedDate(date);
         setSelectedSlot("");
-        if (selectedDoctor && date) {
-            const doctorId = selectedDoctor.doctorId || selectedDoctor._id;
-            loadSlots(doctorId, date);
-        }
+        setAvailableSlots(slotsByDate[date] || []);
     };
 
     const handleBook = async () => {
@@ -97,12 +118,6 @@ const BookingModal = ({
         } finally {
             setBooking(false);
         }
-    };
-
-    const getMinDate = () => {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        return tomorrow.toISOString().split("T")[0];
     };
 
     return (
@@ -170,7 +185,7 @@ const BookingModal = ({
                             ))}
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-100 overflow-y-auto">
                             {doctors.map((doc) => (
                                 <DoctorCard
                                     key={doc.doctorId || doc._id}
@@ -192,7 +207,13 @@ const BookingModal = ({
                     )}
                     <div className="flex justify-end mt-4">
                         <Button
-                            onClick={() => setStep(2)}
+                            onClick={() => {
+                                const doctorId =
+                                    selectedDoctor.doctorId ||
+                                    selectedDoctor._id;
+                                loadTwoDaySlots(doctorId);
+                                setStep(2);
+                            }}
                             disabled={!selectedDoctor}
                         >
                             Next <ChevronRight size={16} />
@@ -205,16 +226,29 @@ const BookingModal = ({
             {step === 2 && (
                 <div>
                     <div className="mb-4">
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                            Select Date
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Select Date (Next 2 Days)
                         </label>
-                        <input
-                            type="date"
-                            min={getMinDate()}
-                            value={selectedDate}
-                            onChange={(e) => handleDateChange(e.target.value)}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1C7293]/30 focus:border-[#1C7293] outline-none"
-                        />
+                        <div className="flex flex-wrap gap-2">
+                            {Object.keys(slotsByDate).map((d) => (
+                                <button
+                                    key={d}
+                                    type="button"
+                                    onClick={() => handleDateChange(d)}
+                                    className={`px-3 py-2 rounded-lg border text-sm ${
+                                        selectedDate === d
+                                            ? "bg-[#065A82] text-white border-[#065A82]"
+                                            : "bg-white border-gray-200 text-gray-700"
+                                    }`}
+                                >
+                                    {new Date(d).toLocaleDateString("en-IN", {
+                                        weekday: "short",
+                                        day: "numeric",
+                                        month: "short",
+                                    })}
+                                </button>
+                            ))}
+                        </div>
                     </div>
 
                     {selectedDate && (

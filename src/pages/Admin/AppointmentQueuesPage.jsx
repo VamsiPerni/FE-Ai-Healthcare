@@ -1,5 +1,6 @@
 import { EmergencyQueue } from "../../components/admin/EmergencyQueue";
 import { NormalQueue } from "../../components/admin/NormalQueue";
+import { TodayQueue } from "../../components/admin/TodayQueue";
 import { ClipboardList, RefreshCw } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { useState } from "react";
@@ -29,6 +30,7 @@ const AppointmentQueuesPage = () => {
                 key={`normal-${refreshKey}`}
                 onRefresh={handleRefresh}
             />
+            <TodayQueue key={`today-${refreshKey}`} />
         </div>
     );
 };

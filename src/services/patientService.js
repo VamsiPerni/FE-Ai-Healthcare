@@ -29,6 +29,13 @@ export const patientService = {
         return response.data;
     },
 
+    getTwoDaySlots: async (doctorId) => {
+        const response = await axiosInstance.get(
+            `/patient/appointments/available-slots-2days?doctorId=${encodeURIComponent(doctorId)}&date=${encodeURIComponent(new Date().toISOString().slice(0, 10))}`,
+        );
+        return response.data;
+    },
+
     bookAppointment: async (data) => {
         const response = await axiosInstance.post(
             "/patient/appointments/book",
@@ -66,6 +73,18 @@ export const patientService = {
 
     updatePatientProfile: async (data) => {
         const response = await axiosInstance.put("/patient/profile", data);
+        return response.data;
+    },
+
+    getNotifications: async () => {
+        const response = await axiosInstance.get("/patient/notifications");
+        return response.data;
+    },
+
+    markNotificationRead: async (notificationId) => {
+        const response = await axiosInstance.patch(
+            `/patient/notifications/${encodeURIComponent(notificationId)}/read`,
+        );
         return response.data;
     },
 };

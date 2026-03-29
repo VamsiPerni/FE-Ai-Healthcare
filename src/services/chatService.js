@@ -21,6 +21,15 @@ export const chatService = {
         return response.data;
     },
 
+    confirmSummary: async (conversationId, accepted, feedback = "") => {
+        const response = await axiosInstance.post("/chat/summary-confirm", {
+            conversationId,
+            accepted,
+            feedback,
+        });
+        return response.data;
+    },
+
     getConversations: async () => {
         const response = await axiosInstance.get("/chat");
         return response.data;

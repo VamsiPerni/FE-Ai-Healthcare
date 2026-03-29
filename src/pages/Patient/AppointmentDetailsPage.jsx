@@ -125,6 +125,35 @@ const AppointmentDetailsPage = () => {
                 <CardHeader>
                     <CardTitle>Appointment Details</CardTitle>
                 </CardHeader>
+
+                {(appointment.tokenNumber ||
+                    typeof appointment.peopleAhead === "number") && (
+                    <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-900">
+                        <p>
+                            Token:{" "}
+                            <strong>{appointment.tokenNumber || "-"}</strong>
+                        </p>
+                        {typeof appointment.peopleAhead === "number" && (
+                            <p>
+                                People before you:{" "}
+                                <strong>{appointment.peopleAhead}</strong>
+                            </p>
+                        )}
+                        {appointment.queueStatus && (
+                            <p>
+                                Queue status:{" "}
+                                <strong>{appointment.queueStatus}</strong>
+                            </p>
+                        )}
+                    </div>
+                )}
+
+                {appointment.queueStatus === "called" && (
+                    <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800 font-medium">
+                        It is your turn now. Please proceed to doctor.
+                    </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                     <div className="flex items-center gap-2 text-gray-600">
                         <Stethoscope size={16} className="text-[#065A82]" />

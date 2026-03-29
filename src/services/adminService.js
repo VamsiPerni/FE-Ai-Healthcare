@@ -53,6 +53,21 @@ export const adminService = {
         return response.data;
     },
 
+    getTodayQueue: async (date = "") => {
+        const query = date ? `?date=${encodeURIComponent(date)}` : "";
+        const response = await axiosInstance.get(
+            `/admin/appointments/today-queue${query}`,
+        );
+        return response.data;
+    },
+
+    callPatient: async (appointmentId) => {
+        const response = await axiosInstance.post(
+            `/admin/appointments/${encodeURIComponent(appointmentId)}/call`,
+        );
+        return response.data;
+    },
+
     updateDoctorAvailability: async (doctorId, data) => {
         const response = await axiosInstance.put(
             `/admin/doctors/${encodeURIComponent(doctorId)}/availability`,

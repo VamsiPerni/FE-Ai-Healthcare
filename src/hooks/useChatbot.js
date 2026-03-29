@@ -28,6 +28,7 @@ export const useChatbot = () => {
     const [conversationId, setConversationId] = useState(null);
     const [messages, setMessages] = useState([]);
     const [summary, setSummary] = useState(null);
+    const [summaryDraft, setSummaryDraft] = useState(null);
     const [conversations, setConversations] = useState([]);
     const [loading, setLoading] = useState(false);
     const [sending, setSending] = useState(false);
@@ -53,6 +54,7 @@ export const useChatbot = () => {
             setConversationId(data.conversationId);
             setMessages(data.messages || []);
             setSummary(data.summary || null);
+            setSummaryDraft(data.summaryDraft || null);
             setStatus(data.status);
             if (data.messages?.some((m) => m.isEmergency)) setIsEmergency(true);
         } catch {
@@ -77,6 +79,7 @@ export const useChatbot = () => {
                 },
             ]);
             setSummary(null);
+            setSummaryDraft(null);
             setIsEmergency(false);
             setStatus("active");
             saveToSession(data.conversationId, "active");
@@ -139,13 +142,50 @@ export const useChatbot = () => {
             setLoading(true);
             const result = await chatService.endConversation(conversationId);
             const data = result.data;
-            setSummary(data.summary);
-            setStatus("completed");
-            saveToSession(conversationId, "completed");
+            setSummaryDraft(data.summaryDraft || null);
+            setStatus(data.status || "draft_ready");
+            saveToSession(conversationId, data.status || "draft_ready");
             return data;
         } catch (err) {
             showErrorToast(
                 err.response?.data?.message || "Failed to end conversation",
+            );
+            throw err;
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const confirmSummary = async (accepted, feedback = "") => {
+        if (!conversationId) return;
+        try {
+            setLoading(true);
+            const result = await chatService.confirmSummary(
+                conversationId,
+                accepted,
+                feedback,
+            );
+            const data = result.data;
+
+            if (accepted) {
+                setSummary(data.summary || null);
+                setSummaryDraft(null);
+                setStatus("completed");
+                saveToSession(conversationId, "completed");
+            } else {
+                setSummaryDraft(null);
+                setStatus("active");
+                saveToSession(conversationId, "active");
+                const refreshed =
+                    await chatService.getConversation(conversationId);
+                setMessages(refreshed.data?.messages || []);
+            }
+
+            return data;
+        } catch (err) {
+            showErrorToast(
+                err.response?.data?.message ||
+                    "Failed to confirm/revise summary",
             );
             throw err;
         } finally {
@@ -176,6 +216,7 @@ export const useChatbot = () => {
             setConversationId(data.conversationId);
             setMessages(data.messages || []);
             setSummary(data.summary || null);
+            setSummaryDraft(data.summaryDraft || null);
             setStatus(data.status);
             saveToSession(data.conversationId, data.status);
             return data;
@@ -192,6 +233,7 @@ export const useChatbot = () => {
         setConversationId(null);
         setMessages([]);
         setSummary(null);
+        setSummaryDraft(null);
         setIsEmergency(false);
         setStatus(null);
         sessionStorage.removeItem(STORAGE_KEY);
@@ -201,6 +243,7 @@ export const useChatbot = () => {
         conversationId,
         messages,
         summary,
+        summaryDraft,
         conversations,
         loading,
         sending,
@@ -210,6 +253,7 @@ export const useChatbot = () => {
         startConversation,
         sendMessage,
         endConversation,
+        confirmSummary,
         fetchConversations,
         fetchConversation,
         resetChat,
