@@ -27,7 +27,7 @@ const LoginPage = () => {
                         Welcome Back
                     </h1>
                     <p className="text-sm text-gray-500 mt-1">
-                        Sign in to AyurAyush
+                        Sign in to AarogyaAI
                     </p>
                 </div>
 

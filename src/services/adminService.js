@@ -76,6 +76,18 @@ export const adminService = {
         return response.data;
     },
 
+    getDoctors: async () => {
+        const response = await axiosInstance.get("/admin/doctors");
+        return response.data;
+    },
+
+    getAvailableSlots: async (doctorId, date) => {
+        const response = await axiosInstance.get(
+            `/admin/doctors/available-slots?doctorId=${encodeURIComponent(doctorId)}&date=${encodeURIComponent(date)}`,
+        );
+        return response.data;
+    },
+
     offlineBookAppointment: async (data) => {
         const response = await axiosInstance.post(
             "/admin/appointments/offline-book",

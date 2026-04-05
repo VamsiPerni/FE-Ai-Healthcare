@@ -104,12 +104,11 @@ const TodayQueue = () => {
                                                 size="sm"
                                                 onClick={() => handleCall(id)}
                                                 loading={callingId === id}
-                                                disabled={
-                                                    apt.queueStatus === "called"
-                                                }
                                             >
-                                                {apt.queueStatus === "called"
-                                                    ? "Called"
+                                                {apt.queueStatus === "called" ||
+                                                apt.queueStatus ===
+                                                    "in_consultation"
+                                                    ? "Notify Again"
                                                     : "Call Patient"}
                                             </Button>
                                         </td>

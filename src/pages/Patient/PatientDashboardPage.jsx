@@ -60,7 +60,7 @@ const PatientDashboardPage = () => {
             <div className="bg-linear-to-r from-[#065A82] to-[#1C7293] rounded-2xl p-6 text-white">
                 <h1 className="text-2xl font-bold mb-1">Welcome back! 👋</h1>
                 <p className="text-white/80 text-sm">
-                    Manage your health journey with AyurAyush
+                    Manage your health journey with AarogyaAI
                 </p>
             </div>
 

@@ -65,6 +65,11 @@ const AppointmentList = ({
                                         {apt.timeSlot ||
                                             apt.appointmentDetails?.timeSlot}
                                     </span>
+                                    {apt.tokenNumber && (
+                                        <span className="text-xs font-medium text-gray-600">
+                                            Token: {apt.tokenNumber}
+                                        </span>
+                                    )}
                                     {(apt.symptoms?.length > 0 ||
                                         apt.appointmentDetails?.symptoms
                                             ?.length > 0) && (
@@ -84,6 +89,16 @@ const AppointmentList = ({
 
                             <div className="flex items-center gap-2 shrink-0">
                                 <Badge variant={apt.status || "info"} />
+                                {apt.queueStatus === "called" && (
+                                    <Badge variant="success">
+                                        Called by Admin
+                                    </Badge>
+                                )}
+                                {apt.queueStatus === "waiting" && (
+                                    <Badge variant="warning">
+                                        Waiting in Queue
+                                    </Badge>
+                                )}
                                 {apt.urgencyLevel === "emergency" && (
                                     <Badge variant="emergency">Emergency</Badge>
                                 )}

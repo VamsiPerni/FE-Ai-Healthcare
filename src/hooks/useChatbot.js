@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { chatService } from "../services/chatService";
 import { showErrorToast } from "../utils/toastMessageHelper";
 
-const STORAGE_KEY = "ayurayush_active_chat";
+const STORAGE_KEY = "aarogyaai_active_chat";
 
 const saveToSession = (convId, convStatus) => {
     if (convId) {

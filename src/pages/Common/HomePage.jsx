@@ -42,13 +42,13 @@ const HomePage = () => {
     return (
         <div className="min-h-screen">
             {/* Hero */}
-            <section className="bg-gradient-to-br from-[#065A82] via-[#1C7293] to-[#02C39A] text-white">
+            <section className="bg-linear-to-br from-[#065A82] via-[#1C7293] to-[#02C39A] text-white">
                 <div className="max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
                     <div className="w-20 h-20 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <Stethoscope size={40} className="text-white" />
                     </div>
                     <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                        AyurAyush
+                        AarogyaAI
                     </h1>
                     <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto mb-8">
                         AI-powered Hospital Management System. Smart health
@@ -94,7 +94,7 @@ const HomePage = () => {
             {/* Features */}
             <section className="max-w-6xl mx-auto px-4 py-16">
                 <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">
-                    Why AyurAyush?
+                    Why AarogyaAI?
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {features.map((f) => (
@@ -119,7 +119,7 @@ const HomePage = () => {
 
             {/* Footer */}
             <footer className="border-t border-gray-100 py-6 text-center text-sm text-gray-500">
-                &copy; {new Date().getFullYear()} AyurAyush — AI-Powered
+                &copy; {new Date().getFullYear()} AarogyaAI — AI-Powered
                 Healthcare
             </footer>
         </div>

@@ -66,7 +66,7 @@ const ChatInterface = ({
                 </div>
                 <div>
                     <h3 className="font-semibold text-sm">
-                        AyurAyush AI Assistant
+                        AarogyaAI Assistant
                     </h3>
                     <p className="text-xs text-white/70">
                         {isActive
@@ -98,7 +98,7 @@ const ChatInterface = ({
                             className={`flex gap-2 max-w-[80%] ${msg.role === "user" ? "flex-row-reverse" : ""}`}
                         >
                             <div
-                                className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${
+                                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
                                     msg.role === "user"
                                         ? "bg-[#1C7293]"
                                         : "bg-[#065A82]"

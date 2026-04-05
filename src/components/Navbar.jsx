@@ -74,11 +74,11 @@ const Navbar = () => {
                 <div className="flex items-center justify-between h-14">
                     {/* Logo */}
                     <Link to="/" className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-gradient-to-br from-[#065A82] to-[#02C39A] rounded-lg flex items-center justify-center">
+                        <div className="w-8 h-8 bg-linear-to-br from-[#065A82] to-[#02C39A] rounded-lg flex items-center justify-center">
                             <Stethoscope size={16} className="text-white" />
                         </div>
                         <span className="font-bold text-gray-900 text-lg">
-                            AyurAyush
+                            AarogyaAI
                         </span>
                         {currentRole && (
                             <span

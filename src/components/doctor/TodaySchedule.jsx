@@ -90,6 +90,24 @@ const TodaySchedule = ({ appointments = [], onSelect, loading }) => {
                                             </span>
                                         )}
                                     </div>
+                                    <div className="mt-1 flex items-center gap-2">
+                                        {apt.queueStatus === "called" && (
+                                            <Badge
+                                                variant="success"
+                                                className="text-[11px]"
+                                            >
+                                                Called by Admin
+                                            </Badge>
+                                        )}
+                                        {apt.queueStatus === "waiting" && (
+                                            <Badge
+                                                variant="warning"
+                                                className="text-[11px]"
+                                            >
+                                                Waiting in Queue
+                                            </Badge>
+                                        )}
+                                    </div>
                                 </div>
                                 <Badge
                                     variant={apt.status || "confirmed"}

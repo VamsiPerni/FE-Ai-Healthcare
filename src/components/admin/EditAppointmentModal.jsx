@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Modal } from "../ui/Modal";
 import { Button } from "../ui/Button";
 import { TimeSlotPicker } from "../patient/TimeSlotPicker";
-import { patientService } from "../../services/patientService";
+import { adminService } from "../../services/adminService";
 import { showErrorToast } from "../../utils/toastMessageHelper";
 
 const EditAppointmentModal = ({ isOpen, onClose, appointment, onSave }) => {
@@ -16,11 +16,16 @@ const EditAppointmentModal = ({ isOpen, onClose, appointment, onSave }) => {
     const [slotsLoading, setSlotsLoading] = useState(false);
 
     const details = appointment?.appointmentDetails || appointment || {};
+    const bookedDoctor = appointment?.doctor || details?.doctor || null;
 
     useEffect(() => {
         if (isOpen) {
             setSelectedDoctorId(
-                appointment?.doctor?._id || appointment?.doctor?.doctorId || "",
+                appointment?.doctor?._id ||
+                    appointment?.doctor?.doctorId ||
+                    appointment?.doctor?.id ||
+                    details?.doctorId ||
+                    "",
             );
             setSelectedDate(
                 details.date
@@ -35,7 +40,7 @@ const EditAppointmentModal = ({ isOpen, onClose, appointment, onSave }) => {
 
     const loadDoctors = async () => {
         try {
-            const result = await patientService.getDoctors("");
+            const result = await adminService.getDoctors();
             setDoctors(result.data?.doctors || []);
         } catch {
             showErrorToast("Failed to load doctors");
@@ -45,10 +50,7 @@ const EditAppointmentModal = ({ isOpen, onClose, appointment, onSave }) => {
     const loadSlots = async (doctorId, date) => {
         try {
             setSlotsLoading(true);
-            const result = await patientService.getAvailableSlots(
-                doctorId,
-                date,
-            );
+            const result = await adminService.getAvailableSlots(doctorId, date);
             setAvailableSlots(result.data?.availableSlots || []);
         } catch {
             setAvailableSlots([]);
@@ -69,7 +71,10 @@ const EditAppointmentModal = ({ isOpen, onClose, appointment, onSave }) => {
 
         const edits = {};
         const originalDoctorId =
-            appointment?.doctor?._id || appointment?.doctor?.doctorId;
+            appointment?.doctor?._id ||
+            appointment?.doctor?.doctorId ||
+            appointment?.doctor?.id ||
+            details?.doctorId;
         if (selectedDoctorId && selectedDoctorId !== originalDoctorId)
             edits.doctorId = selectedDoctorId;
         const originalDate = details.date
@@ -89,9 +94,9 @@ const EditAppointmentModal = ({ isOpen, onClose, appointment, onSave }) => {
     };
 
     const getMinDate = () => {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        return tomorrow.toISOString().split("T")[0];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return today.toISOString().split("T")[0];
     };
 
     return (
@@ -113,6 +118,14 @@ const EditAppointmentModal = ({ isOpen, onClose, appointment, onSave }) => {
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1C7293]/30 focus:border-[#1C7293] outline-none"
                     >
                         <option value="">Select a doctor</option>
+                        {bookedDoctor && selectedDoctorId && (
+                            <option value={selectedDoctorId}>
+                                Dr. {bookedDoctor.name || "Current Doctor"}
+                                {bookedDoctor.specialization
+                                    ? ` — ${bookedDoctor.specialization}`
+                                    : ""}
+                            </option>
+                        )}
                         {doctors.map((doc) => (
                             <option
                                 key={doc.doctorId || doc._id}
